@@ -35,6 +35,12 @@ public class ModConfig {
 	/** Шанс выпадения Ока Эндера при ломании листвы (0..1). */
 	public double enderEyeLeafChance = 0.003;
 
+	/** Писать срабатывания множителей в лог сервера. */
+	public boolean debugLogging = true;
+
+	/** Защита от спама: повторное использование того же блока/моба тем же игроком не даёт нового броска столько тиков. */
+	public int useActionCooldownTicks = 100;
+
 	public boolean structureEventsEnabled = true;
 	public boolean mobEventsEnabled = true;
 	public boolean jackpotEnabled = true;
@@ -59,6 +65,9 @@ public class ModConfig {
 		enderEyeLeafChance = RandomUtils.clampProbability(enderEyeLeafChance);
 		if (maxExtraItems < 1) {
 			maxExtraItems = 1;
+		}
+		if (useActionCooldownTicks < 0) {
+			useActionCooldownTicks = 0;
 		}
 
 		if (multiplierWeights == null) {

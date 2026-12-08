@@ -1,6 +1,10 @@
 package com.randommultipliers;
 
 import com.randommultipliers.config.ConfigManager;
+import com.randommultipliers.events.BlockBreakHandler;
+import com.randommultipliers.events.EntityKillHandler;
+import com.randommultipliers.events.UseBlockHandler;
+import com.randommultipliers.events.UseEntityHandler;
 import com.randommultipliers.multiplier.Multiplier;
 import com.randommultipliers.multiplier.MultiplierManager;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +21,11 @@ public class RandomMultipliers implements ModInitializer {
 	public void onInitialize() {
 		ConfigManager.load();
 		MultiplierManager.reload();
+
+		BlockBreakHandler.register();
+		UseBlockHandler.register();
+		UseEntityHandler.register();
+		EntityKillHandler.register();
 
 		StringBuilder sb = new StringBuilder();
 		for (Multiplier m : Multiplier.values()) {
