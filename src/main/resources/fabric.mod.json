@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "randommultipliers",
+  "version": "${version}",
+  "name": "Random Multipliers",
+  "description": "Любое действие может случайно активировать множитель: x2, x4, x5, x10, x20, x50 или JACKPOT x100.",
+  "authors": ["Random Multipliers Team"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.randommultipliers.RandomMultipliers"],
+    "client": ["com.randommultipliers.client.ClientInitializer"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
