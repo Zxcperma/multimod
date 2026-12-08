@@ -51,10 +51,10 @@ public final class BlockBreakHandler {
 	}
 
 	private static String effectName(BlockState state, ActionType action) {
-		if (state.is(BlockTags.DIAMOND_ORES)) {
+		if (state.is(ConventionalBlockTags.DIAMOND_ORES)) {
 			return "DIAMOND BONUS";
 		}
-		if (state.is(BlockTags.EMERALD_ORES)) {
+		if (state.is(ConventionalBlockTags.EMERALD_ORES)) {
 			return "EMERALD BONUS";
 		}
 		if (state.is(BlockTags.GOLD_ORES)) {
