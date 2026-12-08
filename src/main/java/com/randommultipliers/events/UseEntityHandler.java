@@ -4,11 +4,11 @@ import com.randommultipliers.config.ConfigManager;
 import com.randommultipliers.multiplier.ActionType;
 import com.randommultipliers.util.EventProtection;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Items;
 
@@ -24,7 +24,8 @@ public final class UseEntityHandler {
 					|| !(entity instanceof Mob)) {
 				return InteractionResult.PASS;
 			}
-			ActionType action = (entity.getType() == EntityType.SHEEP && player.getItemInHand(hand).is(Items.SHEARS))
+			ActionType action = ("minecraft:sheep".equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString())
+					&& player.getItemInHand(hand).is(Items.SHEARS))
 					? ActionType.SHEEP_SHEAR
 					: ActionType.MOB_INTERACT;
 			if (!EventProtection.tryAcquire(serverPlayer.getUUID(), action, entity.getId(), level.getGameTime(),
